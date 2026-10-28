@@ -88,9 +88,9 @@ GUI_APP_MAIN {
 
 void Main::Load() {
 	// Load configuration is the first to do
-	String dataDirectory = AppendFileName(GetAppDataFolder(), "BatchManager");
+	String dataDirectory = GetAppDataFolder() / "BatchManager";
 	RealizeDirectory(dataDirectory);
-	configFile = AppendFileName(dataDirectory, "BatchManager.json");
+	configFile = dataDirectory / "BatchManager.json";
 	LoadFromJsonFile(*this, configFile);
 	
 	Title(t_("BatchManager: For running multiple processes under memory and CPU constraints"));

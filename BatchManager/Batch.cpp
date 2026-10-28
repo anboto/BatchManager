@@ -56,8 +56,8 @@ void Task::Start(String folder, String file, String args, double maxTime, const 
 	if (GetFileExt(file) == ".bat") 
 		command = String("cmd.exe /c \"") + driveLetter + String("cd \"") + folder + "\" && \"" + file + "\"\"";
 	else {
-		if (FileExists(AFX(folder, file))) 
-			command = AppendFileName(folder, file); 
+		if (FileExists(folder / file)) 
+			command = folder / file; 
 		else
 			command = file;
 		command << " " << args;
