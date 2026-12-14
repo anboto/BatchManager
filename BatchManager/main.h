@@ -6,6 +6,7 @@
 #include <CtrlLib/CtrlLib.h>
 #include <SysInfo/SysInfo.h>
 #include <Controls4U/Controls4U.h>
+#include <Controls4U/ConsoleText.h>
 #include <ScatterCtrl/ScatterCtrl.h>
 
 using namespace Upp;

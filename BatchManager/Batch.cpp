@@ -67,7 +67,9 @@ void Task::Start(String folder, String file, String args, double maxTime, const 
 		AddToPATH(path);
 	
 	process.WhenTimer = THISBACK(OnProcess);
-	process.Start(command, nullptr, nullptr, -1, (int64)maxTime, (int64)maxTime);
+	process.SetTerminalMode(true);
+	if (!process.Start(command, nullptr, nullptr, -1, (int64)maxTime, (int64)maxTime))
+		Exclamation(GetErrorMessage(GetLastError()));
 	
 	LoadNew();
 }
@@ -157,7 +159,7 @@ void Task::UpdateScatter(bool forceZoom) {
 }
 
 bool Task::OnProcess(double, const String &out, bool /*isEnd*/, bool &/*resetTimeout*/) {
-	console.Print(out, Blue());
+	console.PrintTerminal(out);
 	return true;
 }
 

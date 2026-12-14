@@ -87,12 +87,6 @@ GUI_APP_MAIN {
 }
 
 void Main::Load() {
-	// Load configuration is the first to do
-	String dataDirectory = GetAppDataFolder() / "BatchManager";
-	RealizeDirectory(dataDirectory);
-	configFile = dataDirectory / "BatchManager.json";
-	LoadFromJsonFile(*this, configFile);
-	
 	Title(t_("BatchManager: For running multiple processes under memory and CPU constraints"));
 	Sizeable().Zoomable();
 	Icon(Img::BatchManager_icon_16(), Img::BatchManager_icon_256());
@@ -119,7 +113,13 @@ void Main::Load() {
 	main.array.AddColumn(t_("Time"), 5)			.SetDisplay(Single<RightDisplay>());		idTime		= main.array.GetColumnCount()-1;		
 	main.array.AddColumn(t_("Mem. Used/RAM"),10).SetDisplay(Single<RightDisplay>());   		idMemActual	= main.array.GetColumnCount()-1;		
 	main.array.AddColumn(t_("Mem. Max."), 6)	.SetDisplay(Single<RightDisplay>());		idMemMax	= main.array.GetColumnCount()-1;		
-	
+
+	// Load configuration is the first to do
+	String dataDirectory = GetAppDataFolder() / "BatchManager";
+	RealizeDirectory(dataDirectory);
+	configFile = dataDirectory / "BatchManager.json";
+	LoadFromJsonFile(*this, configFile);
+		
 	main.array.HeaderTab(idId).Hide();
 	main.array.HeaderTab(idUser).Hide();
 	main.array.HeaderTab(idComputer).Hide();
