@@ -8,7 +8,7 @@ This is useful when you have many long-running jobs (simulations, batch conversi
 ## Adding processes
 Processes are added to BatchManager by drag and drop onto the process list, where they appear with status Pending. Two types of files are supported:
 - Drag an executable or batch file (.exe, .bat) directly — it is added and run as-is.
-- Drag a data file whose type is registered in Managed file types (see below) — BatchManager looks up the file's name and extension, and if it matches a registered pattern, launches the associated command with the associated arguments, using the dropped file's path to fill in the placeholders. This lets you, for example, drop a .dat file and have BatchManager automatically run the right solver on it, without having to build thecommand line by hand each time.
+- Drag a data file whose type is registered in Managed file types (see below) — BatchManager looks up the file's name and extension, and if it matches a registered pattern, launches the associated command with the associated arguments, using the dropped file's path to fill in the placeholders. This lets you, for example, drop a .dat file and have BatchManager automatically run the right solver on it, without having to build the command line by hand each time.
 
 ## Main window layout
 The window is split into two halves:
@@ -69,7 +69,7 @@ Read-only summary of the host machine, for reference while setting the sliders a
 - Memory [GB] — Used: memory currently in use system-wide (highlighted in yellow or red when running low).
 
 ## Process output (top right)
-Shows the live text output (stdout/stderr) of the process currentlyselected in the left grid, in the order it was produced.
+Shows the live text output (stdout/stderr) of the process currently selected in the left grid, in the order it was produced.
 
 ## Memory usage graph (bottom right)
 Plots resource usage over time for the selected process:
@@ -101,7 +101,7 @@ Lets you register file patterns so that dropping a matching data file (rather th
 Rows are matched in order/specificity, so a pattern like *analysis.dat can be given its own command and arguments distinct from the more general *.dat fallback below it.
 
 ### Set PATH
-Opens the Add folders to PATH dialog, where you can add extra folders to search for binaries and DLLs. This is useful when a batch file invokes other executables, or a program depends on DLLs, that aren't in the system's normal PATH — add the folder here and BatchManager will include it when launching processes, alongside the original system PATH.
+Opens the Add folders to PATH dialogue, where you can add extra folders to search for binaries and DLLs. This is useful when a batch file invokes other executables, or a program depends on DLLs, that aren't in the system's normal PATH — add the folder here and BatchManager will include it when launching processes, alongside the original system PATH.
 
 ### Help
 Shows this help.
